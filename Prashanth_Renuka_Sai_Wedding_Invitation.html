@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wedding invitation for Prashanth and Renuka Sai">
+    <title>Prashanth & Renuka Sai | Wedding Invitation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-cream': '#FDF8F3',
+                        'soft-blush': '#F5E6DC',
+                        'warm-gold': '#D4A574',
+                        'deep-gold': '#B8935F',
+                        'sage': '#8FA68E',
+                        'sage-dark': '#6B806A',
+                        'warm-charcoal': '#3D322C',
+                        'soft-rose': '#E8C4C4',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'display': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles & Animations */
+        :root {
+            --warm-gold: #D4A574;
+            --soft-blush: #F5E6DC;
+            --sage: #8FA68E;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .font-couple {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-quote {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Floral Background Pattern */
+        .floral-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Hero Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(253,248,243,0.95) 0%, rgba(245,230,220,0.9) 50%, rgba(143,166,142,0.15) 100%);
+        }
+        
+        /* Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #B8935F 0%, #D4A574 50%, #B8935F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Hover Shine */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shine:hover::after {
+            left: 100%;
+        }
+        
+        /* Timeline Line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--warm-gold), var(--sage));
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 20px;
+            }
+        }
+        
+        /* Gallery Overlay */
+        .gallery-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Modal Backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+        }
+        
+        /* Form Input Focus */
+        .form-input:focus {
+            border-color: var(--warm-gold);
+            box-shadow: 0 0 0 3px rgba(212,165,116,0.2);
+        }
+        
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Scroll Reveal Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #FDF8F3;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #D4A574;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8935F;
+        }
+        
+        /* Music Toggle */
+        .music-note {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        /* Decorative Leaf */
+        .leaf-decoration {
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-warm-charcoal overflow-x-hidden relative">
+    <!-- Floating Particles Canvas -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Music Toggle -->
+    <button id="music-toggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-warm-gold text-white rounded-full shadow-lg flex items-center justify-center hover:bg-deep-gold transition-all duration-300 btn-shine" aria-label="Toggle background music">
+        <svg id="music-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+    </button>
+    
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Couple Names -->
+                <a href="#home" class="font-couple text-2xl md:text-3xl text-gold-gradient font-semibold tracking-wide">
+                    Prashanth & Renuka Sai
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-warm-charcoal hover:text-warm-gold transition-colors duration-300 text-sm uppercase tracking-widest font-medium">Home</a>
+                    <a href="#story" class="text-warm-charcoal hover:text-warm-gold transition-colors duration-300 text-sm uppercase tracking-widest font-medium">Our Story</a>
+                    <a href="#schedule" class="text-warm-charcoal hover:text-warm-gold transition-colors duration-300 text-sm uppercase tracking-widest font-medium">Schedule</a>
+                    <a href="#venue" class="text-warm-charcoal hover:text-warm-gold transition-colors duration-300 text-sm uppercase tracking-widest font-medium">Venue</a>
+                    <a href="#gallery" class="text-warm-charcoal hover:text-warm-gold transition-colors duration-300 text-sm uppercase tracking-widest font-medium">Gallery</a>
+                    
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-warm-charcoal hover:text-warm-gold transition-colors" aria-label="Open menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-warm-cream/98 backdrop-blur-md border-t border-soft-blush absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-warm-charcoal hover:text-warm-gold hover:bg-soft-blush/50 rounded-md transition-colors text-sm uppercase tracking-widest">Home</a>
+                <a href="#story" class="block px-3 py-3 text-warm-charcoal hover:text-warm-gold hover:bg-soft-blush/50 rounded-md transition-colors text-sm uppercase tracking-widest">Our Story</a>
+                <a href="#schedule" class="block px-3 py-3 text-warm-charcoal hover:text-warm-gold hover:bg-soft-blush/50 rounded-md transition-colors text-sm uppercase tracking-widest">Schedule</a>
+                <a href="#venue" class="block px-3 py-3 text-warm-charcoal hover:text-warm-gold hover:bg-soft-blush/50 rounded-md transition-colors text-sm uppercase tracking-widest">Venue</a>
+                <a href="#gallery" class="block px-3 py-3 text-warm-charcoal hover:text-warm-gold hover:bg-soft-blush/50 rounded-md transition-colors text-sm uppercase tracking-widest">Gallery</a>
+                
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center floral-pattern hero-gradient overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 opacity-20 animate-float">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#D4A574" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="35" stroke="#8FA68E" stroke-width="0.5"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-20 right-10 w-40 h-40 opacity-20 animate-float" style="animation-delay: 2s;">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 10 C30 30, 30 70, 50 90 C70 70, 70 30, 50 10" stroke="#D4A574" stroke-width="0.5" fill="none"/>
+            </svg>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <!-- REPLACE: Sub-heading above names -->
+            <p class="text-sage-dark uppercase tracking-[0.3em] text-xs md:text-sm font-medium mb-6 animate-fade-in-up">
+                Together with our families, we invite you to celebrate
+            </p>
+            
+            <!-- REPLACE: Couple Names -->
+            <h1 class="font-couple text-5xl md:text-7xl lg:text-8xl font-semibold text-warm-charcoal mb-4 leading-tight animate-fade-in-up" style="animation-delay: 0.2s;">
+                <span class="text-gold-gradient">Prashanth</span>
+                <span class="block md:inline font-display italic text-4xl md:text-6xl lg:text-7xl text-sage mx-2">&</span>
+                <span class="text-gold-gradient">Renuka Sai</span>
+            </h1>
+            
+            <!-- REPLACE: Love quote -->
+            <p class="font-quote italic text-xl md:text-2xl lg:text-3xl text-warm-charcoal/80 mt-6 mb-8 animate-fade-in-up" style="animation-delay: 0.4s;">
+                "Two souls, one heart, forever entwined in love's beautiful journey."
+            </p>
+            
+            <!-- REPLACE: Wedding Date -->
+            <div class="animate-fade-in-up" style="animation-delay: 0.6s;">
+                <p class="text-warm-charcoal text-lg md:text-xl font-medium tracking-wide mb-2">
+                    Wednesday, December 23, 2026
+                </p>
+                <p class="text-sage-dark text-sm md:text-base uppercase tracking-[0.2em]">
+                    <!-- REPLACE: Auspicious timing -->
+                    Auspicious Ceremony Time: 3:24 AM | IST
+                </p>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="mt-10 mb-12 animate-fade-in-up" style="animation-delay: 0.8s;">
+                <p class="text-xs uppercase tracking-[0.3em] text-warm-charcoal/70 mb-4">Counting down to our special day</p>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <div class="bg-white/70 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-soft border border-soft-blush min-w-[100px]">
+                        <span id="countdown-days" class="block font-couple text-3xl md:text-4xl text-warm-gold font-bold">000</span>
+                        <span class="text-xs uppercase tracking-widest text-warm-charcoal/70">Days</span>
+                    </div>
+                    <div class="bg-white/70 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-soft border border-soft-blush min-w-[100px]">
+                        <span id="countdown-hours" class="block font-couple text-3xl md:text-4xl text-warm-gold font-bold">00</span>
+                        <span class="text-xs uppercase tracking-widest text-warm-charcoal/70">Hours</span>
+                    </div>
+                    <div class="bg-white/70 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-soft border border-soft-blush min-w-[100px]">
+                        <span id="countdown-minutes" class="block font-couple text-3xl md:text-4xl text-warm-gold font-bold">00</span>
+                        <span class="text-xs uppercase tracking-widest text-warm-charcoal/70">Minutes</span>
+                    </div>
+                    <div class="bg-white/70 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-soft border border-soft-blush min-w-[100px]">
+                        <span id="countdown-seconds" class="block font-couple text-3xl md:text-4xl text-warm-gold font-bold">00</span>
+                        <span class="text-xs uppercase tracking-widest text-warm-charcoal/70">Seconds</span>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-warm-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Our Story Section -->
+    <section id="story" class="py-24 md:py-32 bg-warm-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-soft-blush/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-sage/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">Our Love Story</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12 items-center">
+                <div class="reveal">
+                    <!-- REPLACE: Couple photo -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 border-2 border-warm-gold/30 rounded-3xl transform rotate-3"></div>
+                        <img src="1.jpeg" alt="Prashanth and Renuka Sai" class="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <!-- REPLACE: Couple photo -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 border-2 border-warm-gold/30 rounded-3xl transform rotate-3"></div>
+                        <img src="3.jpeg" alt="Prashanth and Renuka Sai" class="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <!-- REPLACE: Couple photo -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 border-2 border-warm-gold/30 rounded-3xl transform rotate-3"></div>
+                        <img src="4.jpeg" alt="Prashanth and Renuka Sai" class="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover">
+                    </div>
+                </div>
+                
+               
+            </div>
+        </div>
+    </section>
+    
+    <!-- Schedule / Timeline Section -->
+    <section id="schedule" class="py-24 md:py-32 bg-soft-blush/30 floral-pattern relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sage-dark uppercase tracking-[0.3em] text-xs mb-3">Order of Events</p>
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">Wedding Days Schedule</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="relative timeline-line reveal">
+                <!-- Event 1 -->
+                <div class="relative mb-12 md:mb-0 md:h-48">
+                    <div class="md:w-1/2 md:pr-12 md:text-right md:ml-auto md:pl-12 pl-12">
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-soft-blush hover:shadow-xl transition-shadow">
+                            <span class="text-warm-gold font-couple text-2xl font-semibold">Dec 20,10:00 AM</span>
+                            <h3 class="font-couple text-xl text-warm-charcoal mt-2 mb-2">Mangala Snanam</h3>
+                            <p class="text-warm-charcoal/70 text-sm leading-relaxed">
+                                Join us for the sacred pre-wedding purification bath, where family elders bless the bride/groom with fragrant turmeric, sandalwood, and holy water to mark an auspicious new beginning.
+                                <br><b>Venue: At our residence</b>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-10 h-10 bg-warm-gold rounded-full border-4 border-warm-cream flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="relative mb-12 md:mb-0 md:h-48">
+                    <div class="md:w-1/2 md:pl-12 md:pr-12 pl-12">
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-soft-blush hover:shadow-xl transition-shadow">
+                            <span class="text-warm-gold font-couple text-2xl font-semibold">Dec 21, 10:00 AM</span>
+                            <h3 class="font-couple text-xl text-warm-charcoal mt-2 mb-2">Haldi</h3>
+                            <p class="text-warm-charcoal/70 text-sm leading-relaxed">
+The Haldi ceremony is a joyful pre-wedding tradition where family and friends apply a bright turmeric paste to the bride and groom for blessings, protection, and good fortune.<br><b>Venue: At our residence</b>                           </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-10 h-10 bg-sage rounded-full border-4 border-warm-cream flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="relative mb-12 md:mb-0 md:h-48">
+                    <div class="md:w-1/2 md:pr-12 md:text-right md:ml-auto md:pl-12 pl-12">
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-soft-blush hover:shadow-xl transition-shadow">
+                            <span class="text-warm-gold font-couple text-2xl font-semibold">Dec 22, 7:00 PM</span>
+                            <h3 class="font-couple text-xl text-warm-charcoal mt-2 mb-2">Mehendi</h3>
+                            <p class="text-warm-charcoal/70 text-sm leading-relaxed">
+Join us for an evening filled with vibrant colors, folk music, laughter, and the rich fragrance of fresh henna as we kick off the wedding celebrations! Come get your hands adorned with intricate designs, enjoy some delicious treats, and dance the evening away with family and friends.
+<br><b>Venue: At our residence </b>                           </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-10 h-10 bg-warm-gold rounded-full border-4 border-warm-cream flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Event 4 -->
+                <div class="relative md:h-48">
+                    <div class="md:w-1/2 md:pl-12 md:pr-12 pl-12">
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-soft-blush hover:shadow-xl transition-shadow">
+                            <span class="text-warm-gold font-couple text-2xl font-semibold">Dec 23, 8:00 PM</span>
+                            <h3 class="font-couple text-xl text-warm-charcoal mt-2 mb-2">Reception</h3>
+                            <p class="text-warm-charcoal/70 text-sm leading-relaxed">
+                                Join us for an evening of celebration, good food, and warm company at our reception. Creating a cozy and personal space to share this special milestone with our favorite people.<br><b>Venue: At Kirlampudi Masonic Temple Trust</b>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-10 h-10 bg-sage rounded-full border-4 border-warm-cream flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Venue Section -->
+    <section id="venue" class="py-24 md:py-32 bg-warm-cream relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sage-dark uppercase tracking-[0.3em] text-xs mb-3">Location</p>
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">The Venue</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-stretch">
+                <!-- Venue Image -->
+                <div class="reveal">
+                    <!-- REPLACE: Venue image -->
+                    <div class="relative h-full min-h-[400px]">
+                        <div class="absolute -inset-4 border-2 border-sage/30 rounded-3xl transform -rotate-2"></div>
+                        <img src="8.jpeg" alt="Wedding Venue" class="relative rounded-3xl shadow-2xl w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <!-- Venue Details -->
+                <div class="flex flex-col justify-center space-y-8 reveal">
+                    <div class="bg-white/70 backdrop-blur-sm p-8 rounded-2xl border border-soft-blush shadow-lg">
+                        <h3 class="font-couple text-3xl text-warm-gold mb-4">Kirlampudi Masonic Temple Trust</h3>
+                        <p class="text-warm-charcoal/80 leading-relaxed mb-6">
+                            Kirlampudi Masonic Temple Trust is situated in the P. Kolamuru area on the northern outskirts of Rajahmundry (Rajamahendravaram) in East Godavari District, Andhra Pradesh (PIN: 533102).
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-warm-gold mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-warm-charcoal">Address</p>
+                                    <p class="text-warm-charcoal/70">
+                                        3R64+VCM<br>
+                                        Kolamuru, Andhra Pradesh 533102<br>
+                                        India
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-warm-gold mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-warm-charcoal">Ceremony Time</p>
+                                    <p class="text-warm-charcoal/70">Wednesday, December 23, 2026 at 3:24 AM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-warm-gold mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-warm-charcoal">Reception</p>
+                                    <p class="text-warm-charcoal/70">Wednesday, December 23, 2026, from 7:00 PM onwards</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <!-- REPLACE: Map URL with your venue's Google Maps link -->
+                            <a href="https://www.google.com/maps/search/?api=1&query=3R64%2BVCM%2C%20Kolamuru%2C%20Andhra%20Pradesh%20533102" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-warm-gold text-white px-8 py-3 rounded-full text-sm uppercase tracking-widest font-medium hover:bg-deep-gold transition-all duration-300 btn-shine shadow-md">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Open in Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-24 md:py-32 bg-soft-blush/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sage-dark uppercase tracking-[0.3em] text-xs mb-3">Memories</p>
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">Photo Gallery</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- REPLACE: Gallery images with your own -->
+                <div class="gallery-item relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group" onclick="openLightbox(0)">
+                    <img src="2.jpeg" alt="Couple photo 1" class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-warm-charcoal/40 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group" onclick="openLightbox(1)">
+                    <img src="3_copy.jpeg" alt="Couple photo 2" class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-warm-charcoal/40 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group" onclick="openLightbox(2)">
+                    <img src="6_copy.jpeg" alt="Couple photo 3" class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-warm-charcoal/40 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gift Registry Section -->
+    <section id="registry" class="py-24 md:py-32 bg-warm-cream relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">Location</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    
+                    <div class="space-y-4">
+                        <!-- REPLACE: Registry links -->
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/70 backdrop-blur-sm p-5 rounded-xl border border-soft-blush shadow-md hover:shadow-lg transition-all duration-300 group">
+                            <span class="font-couple text-lg text-warm-charcoal group-hover:text-warm-gold transition-colors">Gifts are not required</span>
+                            <svg class="w-6 h-6 text-warm-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                        
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/70 backdrop-blur-sm p-5 rounded-xl border border-soft-blush shadow-md hover:shadow-lg transition-all duration-300 group">
+                            <span class="font-couple text-lg text-warm-charcoal group-hover:text-warm-gold transition-colors">With love, Prashanth & Renuka Sai</span>
+                            <svg class="w-6 h-6 text-warm-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                        
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/70 backdrop-blur-sm p-5 rounded-xl border border-soft-blush shadow-md hover:shadow-lg transition-all duration-300 group">
+                            <span class="font-couple text-lg text-warm-charcoal group-hover:text-warm-gold transition-colors">Your presence is our gift</span>
+                            <svg class="w-6 h-6 text-warm-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center reveal">
+    <!-- Embedded Google Maps -->
+    <div class="bg-white p-4 rounded-2xl shadow-xl border border-soft-blush text-center w-full max-w-md">
+
+        <iframe
+            src="https://maps.google.com/maps?q=Kirlampudi%20Masonic%20Temple%20Trust%2C%20Kolamuru%2C%20Andhra%20Pradesh%20533102&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="320"
+            style="border:0; border-radius: 12px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <p class="font-couple text-lg text-warm-charcoal mt-4">
+            Kirlampudi Masonic Temple Trust
+        </p>
+
+        <p class="text-sm text-warm-charcoal/60 mt-1">
+            3R64+VCM, Kolamuru, Andhra Pradesh 533102
+        </p>
+
+        <a
+            href="https://www.google.com/maps/search/?api=1&query=Kirlampudi+Masonic+Temple+Trust%2C+Kolamuru%2C+Andhra+Pradesh+533102"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block mt-4 text-warm-gold font-semibold hover:underline">
+            Get Directions →
+        </a>
+
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- RSVP Section -->
+    <section id="rsvp" class="py-24 md:py-32 bg-gradient-to-br from-soft-blush/40 to-sage/10 floral-pattern">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <p class="text-sage-dark uppercase tracking-[0.3em] text-xs mb-3">Join Us</p>
+                <h2 class="font-couple text-4xl md:text-5xl lg:text-6xl text-warm-charcoal font-semibold">RSVP</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-warm-gold to-sage mx-auto mt-6 rounded-full"></div>
+                <p class="mt-6 text-warm-charcoal/80">
+                    Please let us know if you can share in our joy by Please RSVP at your earliest convenience.
+                </p>
+            </div>
+            
+            <div class="bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-2xl border border-soft-blush reveal">
+                <form id="rsvp-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="guest-name" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Full Name *</label>
+                            <input type="text" id="guest-name" name="guest-name" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300" placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label for="guest-email" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Email Address *</label>
+                            <input type="email" id="guest-email" name="guest-email" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="attendance" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Will you be attending? *</label>
+                            <select id="attendance" name="attendance" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300">
+                                <option value="">Please select</option>
+                                <option value="yes">Joyfully Accepts</option>
+                                <option value="no">Regretfully Declines</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="guest-count" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Number of Guests</label>
+                            <select id="guest-count" name="guest-count" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-warm-charcoal mb-3 uppercase tracking-wider">Meal Preference</label>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <label class="flex items-center p-4 border border-soft-blush rounded-xl cursor-pointer hover:bg-warm-cream/50 transition-colors">
+                                <input type="radio" name="meal" value="vegetarian" class="w-4 h-4 text-warm-gold border-soft-blush focus:ring-warm-gold">
+                                <span class="ml-3 text-warm-charcoal">Vegetarian</span>
+                            </label>
+                            <label class="flex items-center p-4 border border-soft-blush rounded-xl cursor-pointer hover:bg-warm-cream/50 transition-colors">
+                                <input type="radio" name="meal" value="non-vegetarian" class="w-4 h-4 text-warm-gold border-soft-blush focus:ring-warm-gold">
+                                <span class="ml-3 text-warm-charcoal">Non-Vegetarian</span>
+                            </label>
+                            <label class="flex items-center p-4 border border-soft-blush rounded-xl cursor-pointer hover:bg-warm-cream/50 transition-colors">
+                                <input type="radio" name="meal" value="vegan" class="w-4 h-4 text-warm-gold border-soft-blush focus:ring-warm-gold">
+                                <span class="ml-3 text-warm-charcoal">Vegan</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="dietary" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Dietary Restrictions / Allergies</label>
+                        <textarea id="dietary" name="dietary" rows="2" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300 resize-none" placeholder="Please let us know of any dietary requirements"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-warm-charcoal mb-2 uppercase tracking-wider">Message for the Couple</label>
+                        <textarea id="message" name="message" rows="3" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-warm-cream/50 text-warm-charcoal outline-none transition-all duration-300 resize-none" placeholder="Share your warm wishes"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-warm-gold text-white py-4 rounded-full text-sm uppercase tracking-[0.2em] font-medium hover:bg-deep-gold transition-all duration-300 btn-shine shadow-lg transform hover:-translate-y-1">
+                        Send RSVP
+                    </button>
+                    
+                    <!-- REPLACE: Add your form endpoint (Formspree, Google Forms, Netlify, etc.) -->
+                    <p class="text-xs text-warm-charcoal/60 text-center mt-4">
+                        Note: Connect this form to your backend service by updating the form action.
+                    </p>
+                </form>
+                
+                <!-- Success Message (Hidden by default) -->
+                <div id="rsvp-success" class="hidden text-center py-8">
+                    <div class="w-20 h-20 bg-sage/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-couple text-3xl text-warm-charcoal mb-3">Thank You!</h3>
+                    <p class="text-warm-charcoal/80">Your response has been received. We look forward to celebrating with you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact / Footer -->
+    <footer class="bg-warm-charcoal text-warm-cream py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div class="text-center md:text-left">
+                    <h3 class="font-couple text-3xl text-warm-gold mb-4">Prashanth & Renuka Sai</h3>
+                    <p class="text-warm-cream/70 leading-relaxed">
+                        Thank you for being part of our special day. We can't wait to celebrate with you!
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-sm uppercase tracking-[0.2em] mb-4 text-warm-gold">Contact Us</h4>
+                    <div class="space-y-2 text-warm-cream/80">
+                        <!-- REPLACE: Contact details -->
+                        <p>Email: Not provided</p>
+                        <p>Phone: 9441239894</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h4 class="text-sm uppercase tracking-[0.2em] mb-4 text-warm-gold">Follow Our Journey</h4>
+                    <div class="flex justify-center md:justify-end space-x-4">
+                        <!-- REPLACE: Social media links -->
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-warm-gold/20 rounded-full flex items-center justify-center hover:bg-warm-gold transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-warm-gold/20 rounded-full flex items-center justify-center hover:bg-warm-gold transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-warm-cream/20 pt-8 text-center">
+                <p class="text-warm-cream/50 text-sm">
+                    December 23, 2026 | Kolamuru, Andhra Pradesh | Made with love for Prashanth & Renuka Sai
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- RSVP Modal -->
+    <div id="rsvp-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-warm-charcoal/60 modal-backdrop" onclick="closeRSVP()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-warm-cream rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
+                <button onclick="closeRSVP()" class="absolute top-4 right-4 w-10 h-10 bg-soft-blush rounded-full flex items-center justify-center text-warm-charcoal hover:bg-warm-gold hover:text-white transition-colors z-10" aria-label="Close modal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                <div class="p-8 md:p-10">
+                    <div class="text-center mb-8">
+                        <h3 class="font-couple text-3xl md:text-4xl text-warm-charcoal mb-2">We'd Love to Hear From You</h3>
+                        <p class="text-warm-charcoal/70">Please respond by Please RSVP at your earliest convenience</p>
+                    </div>
+                    
+                    <form id="rsvp-modal-form" class="space-y-5">
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <input type="text" name="modal-name" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none" placeholder="Full Name *">
+                            <input type="email" name="modal-email" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none" placeholder="Email Address *">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <select name="modal-attendance" required class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none">
+                                <option value="">Attending? *</option>
+                                <option value="yes">Joyfully Accepts</option>
+                                <option value="no">Regretfully Declines</option>
+                            </select>
+                            <select name="modal-guests" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+                        
+                        <select name="modal-meal" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none">
+                            <option value="">Meal Preference</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="non-vegetarian">Non-Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                        </select>
+                        
+                        <textarea name="modal-message" rows="3" class="form-input w-full px-4 py-3 rounded-xl border border-soft-blush bg-white text-warm-charcoal outline-none resize-none" placeholder="Message for the couple"></textarea>
+                        
+                        <button type="submit" class="w-full bg-warm-gold text-white py-4 rounded-full text-sm uppercase tracking-[0.2em] font-medium hover:bg-deep-gold transition-all duration-300 btn-shine shadow-lg">
+                            Submit RSVP
+                        </button>
+                    </form>
+                    
+                    <div id="rsvp-modal-success" class="hidden text-center py-8">
+                        <div class="w-20 h-20 bg-sage/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-couple text-3xl text-warm-charcoal mb-3">Thank You!</h3>
+                        <p class="text-warm-charcoal/80 mb-6">Your RSVP has been received.</p>
+                        <button onclick="closeRSVP()" class="bg-warm-gold text-white px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-deep-gold transition-colors">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-warm-charcoal/95 modal-backdrop" onclick="closeLightbox()"></div>
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 z-50 text-white hover:text-warm-gold transition-colors" aria-label="Close lightbox">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <button onclick="changeLightboxImage(-1)" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-50 text-white hover:text-warm-gold transition-colors" aria-label="Previous image">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+        <button onclick="changeLightboxImage(1)" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-50 text-white hover:text-warm-gold transition-colors" aria-label="Next image">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <img id="lightbox-image" src="" alt="Gallery image" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== CONFIGURATION: REPLACE THESE VALUES =====
+        const WEDDING_DATE = new Date('December 23, 2026 03:24:00 GMT+0530').getTime();
+        // Example: const WEDDING_DATE = new Date('December 25, 2025 16:00:00').getTime();
+        
+        const GALLERY_IMAGES = [
+            'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80',
+            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200&q=80',
+            'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200&q=80',
+            'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80',
+            'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=1200&q=80',
+            'https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=1200&q=80'
+        ];
+        
+        // ===== COUNTDOWN TIMER =====
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = WEDDING_DATE - now;
+            
+            if (distance < 0) {
+                document.getElementById('countdown-days').innerText = '00';
+                document.getElementById('countdown-hours').innerText = '00';
+                document.getElementById('countdown-minutes').innerText = '00';
+                document.getElementById('countdown-seconds').innerText = '00';
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown-days').innerText = String(days).padStart(3, '0');
+            document.getElementById('countdown-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('countdown-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('countdown-seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // ===== STICKY NAVIGATION =====
+        const navbar = document.getElementById('navbar');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-warm-cream/95', 'backdrop-blur-md', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-warm-cream/95', 'backdrop-blur-md', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // ===== RSVP MODAL =====
+        const rsvpModal = document.getElementById('rsvp-modal');
+        const rsvpModalForm = document.getElementById('rsvp-modal-form');
+        const rsvpModalSuccess = document.getElementById('rsvp-modal-success');
+        
+        function openRSVP() {
+            rsvpModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeRSVP() {
+            rsvpModal.classList.add('hidden');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                rsvpModalForm.classList.remove('hidden');
+                rsvpModalSuccess.classList.add('hidden');
+                rsvpModalForm.reset();
+            }, 300);
+        }
+        
+        rsvpModalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // REPLACE: Add your form submission logic here (AJAX to backend, Google Forms, Formspree, etc.)
+            rsvpModalForm.classList.add('hidden');
+            rsvpModalSuccess.classList.remove('hidden');
+        });
+        
+        // ===== RSVP FORM ON PAGE =====
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpSuccess = document.getElementById('rsvp-success');
+        
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // REPLACE: Add your form submission logic here
+            rsvpForm.style.display = 'none';
+            rsvpSuccess.classList.remove('hidden');
+        });
+        
+        // ===== LIGHTBOX =====
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        let currentImageIndex = 0;
+        
+        function openLightbox(index) {
+            currentImageIndex = index;
+            lightboxImage.src = GALLERY_IMAGES[index];
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        function changeLightboxImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = GALLERY_IMAGES.length - 1;
+            if (currentImageIndex >= GALLERY_IMAGES.length) currentImageIndex = 0;
+            lightboxImage.src = GALLERY_IMAGES[currentImageIndex];
+        }
+        
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+        });
+        
+        // ===== MUSIC TOGGLE =====
+        let audioContext = null;
+        let oscillator = null;
+        let gainNode = null;
+        let isPlaying = false;
+        let musicInterval = null;
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        
+        function playWeddingMelody() {
+            if (!audioContext) return;
+            
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25]; // C, E, G, C, G, E
+            let noteIndex = 0;
+            
+            function playNote() {
+                if (!isPlaying) return;
+                
+                if (oscillator) {
+                    oscillator.stop();
+                    oscillator.disconnect();
+                }
+                
+                oscillator = audioContext.createOscillator();
+                gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = notes[noteIndex];
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.8);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.8);
+                
+                noteIndex = (noteIndex + 1) % notes.length;
+            }
+            
+            playNote();
+            musicInterval = setInterval(playNote, 900);
+        }
+        
+        function stopMelody() {
+            if (musicInterval) clearInterval(musicInterval);
+            if (oscillator) {
+                oscillator.stop();
+                oscillator.disconnect();
+            }
+        }
+        
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        
+        musicToggle.addEventListener('click', () => {
+            initAudio();
+            
+            if (isPlaying) {
+                stopMelody();
+                isPlaying = false;
+                musicToggle.classList.remove('music-note');
+                musicToggle.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                `;
+            } else {
+                playWeddingMelody();
+                isPlaying = true;
+                musicToggle.classList.add('music-note');
+                musicToggle.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                    </svg>
+                `;
+            }
+        });
+        
+        // ===== FLOATING PARTICLES =====
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.type = Math.random() > 0.5 ? 'heart' : 'petal';
+                this.color = this.type === 'heart' 
+                    ? `rgba(232, 196, 196, ${this.opacity})` 
+                    : `rgba(212, 165, 116, ${this.opacity})`;
+            }
+            
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.y < -50) {
+                    this.reset();
+                }
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                
+                if (this.type === 'heart') {
+                    this.drawHeart();
+                } else {
+                    this.drawPetal();
+                }
+                
+                ctx.restore();
+            }
+            
+            drawHeart() {
+                const size = this.size;
+                ctx.beginPath();
+                ctx.moveTo(0, size / 4);
+                ctx.bezierCurveTo(-size / 2, -size / 4, -size, size / 4, 0, size);
+                ctx.bezierCurveTo(size, size / 4, size / 2, -size / 4, 0, size / 4);
+                ctx.fill();
+            }
+            
+            drawPetal() {
+                const size = this.size;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, size / 2, size, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = new Particle();
+                particle.y = Math.random() * canvas.height;
+                particles.push(particle);
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            animationFrameId = requestAnimationFrame(animateParticles);
+        }
+        
+        initParticles();
+        animateParticles();
+        
+        // Pause particles when tab is hidden
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(animationFrameId);
+            } else {
+                animateParticles();
+            }
+        });
+        
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
